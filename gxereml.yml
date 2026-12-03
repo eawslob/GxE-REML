@@ -1,0 +1,6 @@
+name: gxereml
+dependencies:
+  - python=3.*
+  - numpy
+  - scipy
+  - pandas
