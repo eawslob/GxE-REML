@@ -4,3 +4,5 @@ dependencies:
   - numpy
   - scipy
   - pandas
+  - networkx
+  - psutil
