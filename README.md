@@ -1,6 +1,6 @@
 # G×E-REML
 
-**G×E-REML** is a command line tool for modelling quantitative gene–environment (G×E) interactions with multiple moderators, using a genomic-relatedness matrix (GRM) derived from SNP data on unrelated individuals.
+**G×E-REML** is a command-line tool for modelling quantitative gene–environment (G×E) interactions with multiple moderators, using a genetic relatedness matrix (GRM) derived from SNP data on unrelated individuals.
 
 Standard GREML assumes that the genetic and environmental variance of a trait are the same for everyone. G×E-REML relaxes this: it lets the genetic and environmental standard deviations of each individual depend on a set of moderators (e.g. age, socioeconomic status, or other environmental exposures). This makes it possible to test whether, and how, SNP-based heritability varies across environments.
 
@@ -105,7 +105,7 @@ Each `--test-*` option estimates the corresponding constrained model and the ful
 | `--test-constant-ve` | `--test-constant-ve` | Tests the hypothesis of no moderation of the environmental variance. |
 | `--test-no-moderation` | `--test-no-moderation` | Tests the hypothesis of no moderation at all. |
 | `--test-equal-h2` | `--test-equal-h2` | Tests the hypothesis of equal heritability across environments. |
-| `--test-all` | `--test-all` | Estimates all five models (constant $V_G$; constant $V_E$; constant $V_G$ and $V_E$; equal heritability; full model) and tests the four nested models against the full model. Cannot be combined with other `--test-*` options. |
+| `--test-all` | `--test-all` | Estimates all five models (constant V<sub>G</sub>; constant V<sub>E</sub>; constant V<sub>G</sub> and V<sub>E</sub>; equal heritability; full model) and tests the four nested models against the full model. Cannot be combined with other `--test-*` options. |
 | `--test-constr` | `--test-constr FILE` | Name of a file with user-specified linear constraints to test (advanced). |
 
 ### Prediction
@@ -165,13 +165,16 @@ conda env update --file gxereml.yml
 
 Before contacting us, please try the following:
 
-```
-    1. Go over the tutorial in this README.md file
-    2. Go over the method, described in detail in the supplementary information of the relevant papers (see Citations)
-```
-Contact
+1. Go over the [Overview of commands](#overview-of-commands) in this README.
+2. Go over the method, which is described in detail in the supplementary information of the paper (see [Citation](#citation)).
 
-In case you have a question that is not resolved by going over the preceding two steps, or in case you have encountered a bug, please send an e-mail to e[dot]slob[at]essb[dot]eur[dot]nl.
+## License
+
+G×E-REML is free software, distributed under the [GNU General Public License v3](LICENSE).
+
+### Contact
+
+If your question is not resolved by these steps, or if you have encountered a bug, please send an e-mail to e[dot]slob[at]essb[dot]eur[dot]nl.
 
 ## Citation
 
