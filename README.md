@@ -17,6 +17,79 @@ Standard GREML assumes that the genetic and environmental variance of a trait ar
 
 G×E-REML is designed for large samples of unrelated individuals. We caution against using it when the sample size is considerably smaller than 10,000 participants.
 
+## Installation
+
+### Prerequisites
+
+To use G×E-REML, you need:
+
+- [Git](https://git-scm.com/downloads), to download and update the tool; and
+- [Anaconda](https://www.anaconda.com/download) (or Miniconda) with Python 3.x, to manage the required Python packages.
+
+### Step 1: Clone the repository
+
+Open a terminal (on Windows, the Anaconda Prompt), go to the directory where you want to install G×E-REML, and run:
+
+```
+git clone https://github.com/eawslob/gxereml.git
+```
+
+### Step 2: Go to the G×E-REML directory
+
+```
+cd gxereml
+```
+
+### Step 3: Create and activate the environment
+
+The repository includes an environment file that installs all dependencies of G×E-REML. To create and activate this environment, run:
+
+```
+conda env create --file gxereml.yml
+conda activate gxereml
+```
+
+On some systems, you may need to use `activate gxereml` instead of `conda activate gxereml`.
+
+**Installing without a dedicated environment.** If you cannot create a new conda environment (e.g. because of limited user rights), you can instead install the required packages in an existing Python 3.x environment. G×E-REML requires the following packages: numpy, scipy and pandas. For example, using pip:
+
+```
+pip install numpy scipy pandas
+```
+
+### Step 4: Verify the installation
+
+To check that everything works, print the list of available options:
+
+```
+python ./gxereml.py -h
+```
+
+If this command produces an error, something went wrong during installation.
+
+On Windows, use backslashes instead of forward slashes in file paths, e.g.:
+
+```
+python .\gxereml.py -h
+```
+
+## Updating
+
+To update G×E-REML to the latest version, go to the `gxereml` directory and run:
+
+```
+git pull
+```
+
+If you already have the latest version, Git will tell you so. Otherwise, it lists the files that have changed. Note that `git pull` may fail if you have made local changes to the source code.
+
+If the dependencies of G×E-REML have changed, also update the environment:
+
+```
+conda env update --file gxereml.yml
+```
+
+
 ## Citation
 
 If you use G×E-REML, please cite:
