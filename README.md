@@ -51,10 +51,10 @@ conda activate gxereml
 
 On some systems, you may need to use `activate gxereml` instead of `conda activate gxereml`.
 
-**Installing without a dedicated environment.** If you cannot create a new conda environment (e.g. because of limited user rights), you can instead install the required packages in an existing Python 3.x environment. G×E-REML requires the following packages: numpy, scipy and pandas. For example, using pip:
+**Installing without a dedicated environment.** If you cannot create a new conda environment (e.g. because of limited user rights), you can instead install the required packages in an existing Python 3.x environment. G×E-REML requires the following packages: numpy, scipy, pandas, networkx and psutil. For example, using pip:
 
 ```
-pip install numpy scipy pandas
+pip install numpy scipy pandas networkx psutil
 ```
 
 ### Step 4: Verify the installation
@@ -73,6 +73,78 @@ On Windows, use backslashes instead of forward slashes in file paths, e.g.:
 python .\gxereml.py -h
 ```
 
+
+## Overview of commands
+
+### Input and output
+
+| Command | Usage | Description |
+|---|---|---|
+| `-h`, `--help` | `--help` | Prints all available commands and exits. |
+| `--grm` | `--grm PREFIX` | Prefix of the binary GRM files (GCTA format: `PREFIX.grm.bin` and `PREFIX.grm.id`). Required unless all data are simulated (`--simul-mode 1`). |
+| `--grm-cutoff` | `--grm-cutoff FLOAT` | Relatedness cutoff (between 0 and 1): removes individuals such that no pair has a relatedness above the cutoff. Requires `--random-seed`. |
+| `--pheno` | `--pheno FILE` | Name of the phenotype file. Required unless phenotypes are simulated. |
+| `--covar` | `--covar FILE` | Name of the file with covariates (fixed effects). An intercept is added automatically. |
+| `--moderator` | `--moderator FILE` | Name of the file with moderators of the genetic and environmental variance. Required unless moderators are simulated (`--simul-mode 1` or `2`). An intercept is added automatically. |
+| `--out` | `--out PREFIX` | Prefix of the output files. Default: `output`. |
+
+### Model specification
+
+| Command | Usage | Description |
+|---|---|---|
+| `--additive` | `--additive` | Estimates the additive instead of the multiplicative specification (default). |
+| `--no-intercept` | `--no-intercept` | Does not add an intercept to the moderators and covariates (advanced). Can only be combined with `--test-equal-h2` among the testing options. |
+
+### Hypothesis testing
+
+Each `--test-*` option estimates the corresponding constrained model and the fully moderated model, and compares them using a likelihood-ratio test. Use one `--test-*` option at a time, or `--test-all` to run all tests.
+
+| Command | Usage | Description |
+|---|---|---|
+| `--test-constant-vg` | `--test-constant-vg` | Tests the hypothesis of no moderation of the genetic variance. |
+| `--test-constant-ve` | `--test-constant-ve` | Tests the hypothesis of no moderation of the environmental variance. |
+| `--test-no-moderation` | `--test-no-moderation` | Tests the hypothesis of no moderation at all. |
+| `--test-equal-h2` | `--test-equal-h2` | Tests the hypothesis of equal heritability across environments. |
+| `--test-all` | `--test-all` | Estimates all five models (constant $V_G$; constant $V_E$; constant $V_G$ and $V_E$; equal heritability; full model) and tests the four nested models against the full model. Cannot be combined with other `--test-*` options. |
+| `--test-constr` | `--test-constr FILE` | Name of a file with user-specified linear constraints to test (advanced). |
+
+### Prediction
+
+| Command | Usage | Description |
+|---|---|---|
+| `--profile` | `--profile FILE` | Name of a file with moderator profiles, for which the genetic variance, environmental variance and heritability are predicted. |
+
+### Simulation
+
+| Command | Usage | Description |
+|---|---|---|
+| `--simul-mode` | `--simul-mode INT` | Simulates data: `1` = all data (genotypes, GRM, moderators and phenotypes); `2` = all data except the GRM (requires `--grm`); `3` = phenotypes only (requires `--grm` and `--moderator`). Requires `--random-seed` and `--simul-r`, and cannot be combined with `--pheno`. |
+| `--random-seed` | `--random-seed INT` | Seed for the random-number generator. Required with `--simul-mode` or `--grm-cutoff`. |
+| `--simul-r` | `--simul-r INT` | Number of replicates of the phenotype to simulate. |
+| `--simul-store` | `--simul-store` | Stores the simulated data. |
+| `--simul-no-analysis` | `--simul-no-analysis` | Skips the analysis of the simulated data. Requires `--simul-store`. |
+| `--simul-n` | `--simul-n INT` | Number of individuals to simulate (at least 100). Mode 1 only. |
+| `--simul-s` | `--simul-s INT` | Number of SNPs to simulate. Mode 1 only. |
+| `--simul-m` | `--simul-m INT` | Number of moderators to simulate, including the intercept (at least 2). Modes 1 and 2. |
+| `--simul-additive` | `--simul-additive` | Simulates under the additive instead of the multiplicative specification. |
+| `--simul-h2` | `--simul-h2 FLOAT` | SNP-based heritability for an individual with average moderator values (between 0 and 1). Modes 1 and 2. |
+| `--simul-pi-g` | `--simul-pi-g FLOAT` | Degree of moderation of the genetic variance (between 0 and 1). Modes 1 and 2, unless `--simul-equal-h2` is used. |
+| `--simul-pi-e` | `--simul-pi-e FLOAT` | Degree of moderation of the environmental variance (between 0 and 1). Modes 1 and 2, unless `--simul-equal-h2` is used. |
+| `--simul-equal-h2` | `--simul-equal-h2` | Simulates moderation such that heritability is equal across environments. Requires `--simul-pi` instead of `--simul-pi-g` and `--simul-pi-e`. Modes 1 and 2. |
+| `--simul-pi` | `--simul-pi FLOAT` | Degree of moderation of the overall variance (between 0 and 1). Requires `--simul-equal-h2`. |
+| `--simul-beta` | `--simul-beta FILE` | Name of the file with the effects of the covariates. Required in mode 3. |
+| `--simul-theta` | `--simul-theta FILE` | Name of the file with the effects of the moderators on the genetic and environmental standard deviations. Required in mode 3. |
+
+### Advanced options
+
+| Command | Usage | Description |
+|---|---|---|
+| `--extra-ai` | `--extra-ai INT` | Number of extra average-information REML steps after the one-step update (advanced; not needed by default). |
+| `--ignore-cond-num` | `--ignore-cond-num` | Skips the checks on the condition number (advanced; not recommended by default). |
+
+
+
+
 ## Updating
 
 To update G×E-REML to the latest version, go to the `gxereml` directory and run:
@@ -89,9 +161,26 @@ If the dependencies of G×E-REML have changed, also update the environment:
 conda env update --file gxereml.yml
 ```
 
+## Support
+
+Before contacting us, please try the following:
+
+```
+    1. Go over the tutorial in this README.md file
+    2. Go over the method, described in detail in the supplementary information of the relevant papers (see Citations)
+```
+Contact
+
+In case you have a question that is not resolved by going over the preceding two steps, or in case you have encountered a bug, please send an e-mail to e[dot]slob[at]essb[dot]eur[dot]nl.
 
 ## Citation
 
 If you use G×E-REML, please cite:
 
 > Slob, E. A. W., de Vlaming, R., van Alten, S. J. D., Tahmasbi, R., Keller, M. C., & Rietveld, C. A. *G×E-REML: Modelling quantitative gene–environment interactions with multiple moderators in unrelated individuals.* (in preparation)
+
+## Authors
+
+Ronald de Vlaming (Vrije Universiteit Amsterdam)
+
+Eric Slob (Erasmus University Rotterdam)
