@@ -92,7 +92,7 @@ python .\gxereml.py -h
 
 | Command | Usage | Description |
 |---|---|---|
-| `--additive` | `--additive` | Estimates the additive instead of the multiplicative specification (default). |
+| `--multiplicative` | `--multiplicative` | Estimates the multiplicative instead of the additive specification (default). |
 | `--no-intercept` | `--no-intercept` | Does not add an intercept to the moderators and covariates (advanced). Can only be combined with `--test-equal-h2` among the testing options. |
 
 ### Hypothesis testing
@@ -112,7 +112,13 @@ Each `--test-*` option estimates the corresponding constrained model and the ful
 
 | Command | Usage | Description |
 |---|---|---|
-| `--profile` | `--profile FILE` | Name of a file with moderator profiles, for which the genetic variance, environmental variance and heritability are predicted. |
+| `--profile` | `--profile FILE` | Name of a file with moderator profiles, for which the genetic variance, environmental variance and heritability are predicted. The first two columns (`FID`, `IID`) serve as labels for the profiles; the remaining columns must include every moderator used in the analysis, with the same names. The intercept is added automatically, and extra columns are ignored with a warning. |
+
+### Starting values
+
+| Command | Usage | Description |
+|---|---|---|
+| `--warmstart` | `--warmstart FILE` | Name of a file with starting values for the parameters, e.g. a `*_parameters.csv` file from an earlier run. The file needs the columns `phenotype`, `parameter` and `estimate`, with parameter names such as `gamma[INTERCEPT]`, `eta[AGE]` or `s`; a `gamma` value is needed for every moderator, plus either all `eta` values or `s`. If the file has a `model` column (output of a `--test-*` run), only the rows of the full model are used. The starting values are used for the first model estimated: the full model in a plain run, the nested model with a single `--test-*` option, and the no-moderation model with `--test-all`. Phenotypes not in the file use the default starting values. Use a file from the same specification (additive or multiplicative). |
 
 ### Simulation
 
@@ -126,7 +132,7 @@ Each `--test-*` option estimates the corresponding constrained model and the ful
 | `--simul-n` | `--simul-n INT` | Number of individuals to simulate (at least 100). Mode 1 only. |
 | `--simul-s` | `--simul-s INT` | Number of SNPs to simulate. Mode 1 only. |
 | `--simul-m` | `--simul-m INT` | Number of moderators to simulate, including the intercept (at least 2). Modes 1 and 2. |
-| `--simul-additive` | `--simul-additive` | Simulates under the additive instead of the multiplicative specification. |
+| `--simul-multiplicative` | `--simul-multiplicative` | Simulates under the multiplicative instead of the additive specification (default). |
 | `--simul-h2` | `--simul-h2 FLOAT` | SNP-based heritability for an individual with average moderator values (between 0 and 1). Modes 1 and 2. |
 | `--simul-pi-g` | `--simul-pi-g FLOAT` | Degree of moderation of the genetic variance (between 0 and 1). Modes 1 and 2, unless `--simul-equal-h2` is used. |
 | `--simul-pi-e` | `--simul-pi-e FLOAT` | Degree of moderation of the environmental variance (between 0 and 1). Modes 1 and 2, unless `--simul-equal-h2` is used. |
@@ -139,11 +145,12 @@ Each `--test-*` option estimates the corresponding constrained model and the ful
 
 | Command | Usage | Description |
 |---|---|---|
-| `--extra-ai` | `--extra-ai INT` | Number of extra average-information REML steps after the one-step update (advanced; not needed by default). |
-| `--ignore-cond-num` | `--ignore-cond-num` | Skips the checks on the condition number (advanced; not recommended by default). |
+| `--extra-ai` | `--extra-ai INT` | Number of extra average-information REML steps after the one-step update (advanced; leave out to use none). |
+| `--ignore-cond-num` | `--ignore-cond-num` | Skips the checks on the condition number of the moderators and covariates (advanced; not recommended). |
 
+### Exit status
 
-
+GxE-REML returns exit code `0` when the run finishes and `1` when it stops with an error (details are written to the log file), so failed runs can be detected by scripts and job schedulers. If a single phenotype fails (e.g. because a variance collapses to zero), this is reported in the log and the remaining phenotypes are still analysed.
 
 ## Updating
 
