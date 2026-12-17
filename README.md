@@ -275,9 +275,9 @@ Each `--test-*` option estimates a constrained model and the full model, and com
 
 | Option | Null hypothesis | Constraint |
 |---|---|---|
-| `--test-constant-vg` | No moderation of the genetic variance | `gamma` slopes are zero |
-| `--test-constant-ve` | No moderation of the environmental variance | `eta` slopes are zero |
-| `--test-no-moderation` | No moderation at all | All slopes are zero |
+| `--test-constant-vg` | No moderation of the genetic variance | `gamma` is zero apart from intercept |
+| `--test-constant-ve` | No moderation of the environmental variance | `eta` is zero apart from intercept |
+| `--test-no-moderation` | No moderation at all | `gamma` and `eta` are zero apart from intercepts |
 | `--test-equal-h2` | Heritability is the same in every environment | `sdE_i = s * sdG_i` |
 
 Use one at a time, or use `--test-all` to estimate all five models in one run:
