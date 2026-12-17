@@ -311,7 +311,7 @@ Each option tests all moderators jointly. To test a single moderator, see [Testi
 
 Environments can scale the genetic and environmental variance by the same factor. This changes the total variance but not the heritability. `--test-equal-h2` tests for this by imposing `sdE_i = s * sdG_i`, with one constant `s` for everyone.
 
-> **Warning: do not use this test with the additive model if the genetic variance can reach zero.** Use `--multiplicative` instead. If the variances stay well away from zero, the additive test can be used, but add `--extra-ai 5`: with the default single REML step it can reject too often as the two models use a different parametrization (one optimizes over `gamma` and `eta`, whereas the other one optimizes over `gammma` and scaling parameter `s`).
+> **Warning: do not use this test with the additive model if the genetic variance can reach zero.** Use `--multiplicative` instead. If the variances stay well away from zero, the additive test can be used, but add `--extra-ai`: with the default single REML step it can reject too often as the two models use a different parametrization (one optimizes over `gamma` and `eta`, whereas the other one optimizes over `gammma` and scaling parameter `s`).
 
 #### Why this goes wrong
 
